@@ -22,8 +22,8 @@ public class InitialTeleOpTest extends OpMode {
     boolean prevLB = false;
     boolean prevB = false;
 
-    double position = 0.1;
-    double targetVelocity = 1300;
+    double position = 0.2;
+    double targetVelocity;
     boolean flywheelRunning = false;
 
     private BasicMecanumDrive drive;
@@ -38,6 +38,7 @@ public class InitialTeleOpTest extends OpMode {
         drive = new BasicMecanumDrive(hardwareMap);
 
         flywheel = hardwareMap.get(DcMotorEx.class, "flywheel");
+        targetVelocity = 1000.0 * flywheel.getMotorType().getTicksPerRev() / 60.0;
         intake = hardwareMap.get(DcMotor.class, "intake");
         transfer = hardwareMap.get(Servo.class, "transfer");
         transfer.setPosition(0.26);
@@ -113,7 +114,7 @@ public class InitialTeleOpTest extends OpMode {
         }
         prevLB = gamepad1.dpad_down;
 
-        position = Math.max(0.0, Math.min(1.0, position));
+        position = Math.max(0.2, Math.min(0.7, position));
 
         // Toggle flywheel angle
         if (gamepad1.x) {
@@ -121,7 +122,7 @@ public class InitialTeleOpTest extends OpMode {
         }
 
         telemetry.addData("Actuator Position:", position);
-        telemetry.addData("Flywheel velocity:", currentVelocity);
+        telemetry.addData("Flywheel Ticks/s:", currentVelocity);
         telemetry.addData("Flywheel target:", targetVelocity);
     }
 
