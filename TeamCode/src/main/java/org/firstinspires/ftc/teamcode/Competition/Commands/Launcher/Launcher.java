@@ -13,7 +13,7 @@ public class Launcher {
     private Servo transfer;
 
     private static final double TICKS_PER_REV = 28.0;
-    private static final double TARGET_RPM = 3100;
+    private static final double TARGET_RPM = 2700;
 
     public Launcher(HardwareMap hardwareMap) {
 

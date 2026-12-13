@@ -26,6 +26,7 @@ public class FrontBlueAuto extends LinearOpMode {
 
         waitForStart();
 
+        sleep(15000);
         drive.drive(-0.2, 0,0);
         sleep(900);
         drive.drive(0,0,0);

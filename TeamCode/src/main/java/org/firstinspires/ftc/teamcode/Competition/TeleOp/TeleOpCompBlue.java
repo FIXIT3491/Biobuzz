@@ -23,9 +23,9 @@ public class TeleOpCompBlue extends OpMode {
     boolean prevLB = false;
     boolean prevB = false;
 
-    double position = 0.37;
+    double position = 0.70;
 
-    double targetRPM = 3100;
+    double targetRPM = 2600;
 
     static final double TICKS_PER_REV = 28.0;
 
@@ -110,7 +110,7 @@ public class TeleOpCompBlue extends OpMode {
         }
 
         if (gamepad2.x && !prevX) {
-            position = 0.35;
+            position = 0.45;
         }
 
         prevDpadUp = gamepad2.dpad_up;
